@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>swift_api_pull_objects_optimized.py 脚本分析报告 - 代码分析报告</title>
+<script>
+try {
+  if (localStorage.getItem("doc-theme") === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  }
+} catch (e) {}
+</script>
+<style>
+
+:root {
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --border: #e2e8f0;
+  --table-head: #1e293b;
+  --table-stripe: #f8fafc;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+  --quote-bg: #fff7ed;
+  --quote-border: #f59e0b;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --strong: #0f172a;
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --card: #111827;
+  --text: #e5e7eb;
+  --text-muted: #94a3b8;
+  --primary: #60a5fa;
+  --primary-dark: #93c5fd;
+  --border: #1f2937;
+  --table-head: #1f2937;
+  --table-stripe: #0f172a;
+  --code-bg: #020617;
+  --code-text: #e2e8f0;
+  --quote-bg: #2a1f0f;
+  --quote-border: #f59e0b;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --strong: #f8fafc;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.reading-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0;
+  background: linear-gradient(90deg, #2563eb, #14b8a6);
+  z-index: 1000; transition: width 0.1s linear;
+}
+.hero {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(96, 165, 250, 0.35), transparent 42%),
+    radial-gradient(circle at 88% 0%, rgba(45, 212, 191, 0.24), transparent 38%),
+    linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+  color: #fff;
+  padding: 72px 24px 62px;
+}
+.hero-inner { max-width: 1320px; margin: 0 auto; }
+.hero-badge {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 13px; letter-spacing: 0.08em;
+}
+.hero h1 {
+  margin: 18px 0 12px; font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.18; letter-spacing: -0.01em;
+}
+.hero-subtitle {
+  margin: 0; font-size: 17px; letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.82);
+}
+.layout {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: 250px minmax(0, 1fr);
+  gap: 32px; padding: 32px 32px 80px;
+}
+.sidebar { position: relative; }
+.toc {
+  position: sticky; top: 24px;
+  max-height: calc(100vh - 48px); overflow: auto;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px; box-shadow: var(--shadow);
+}
+.toc-title {
+  font-size: 15px; font-weight: 700; margin: 0 0 12px 10px;
+  color: var(--text);
+}
+.toc-list { list-style: none; padding: 0; margin: 0; }
+.toc-list li { margin: 2px 0; }
+.toc a {
+  display: block; padding: 6px 10px; border-radius: 8px;
+  border-left: 2px solid transparent;
+  color: var(--text-muted); text-decoration: none;
+  font-size: 13.5px; line-height: 1.45;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.toc a:hover { color: var(--primary); background: rgba(37, 99, 235, 0.06); }
+.toc code {
+  background: rgba(37, 99, 235, 0.08); color: var(--primary-dark);
+  padding: 1px 4px; border-radius: 4px; font-size: 0.92em;
+  font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+}
+[data-theme="dark"] .toc code { background: rgba(96, 165, 250, 0.14); color: #93c5fd; }
+.toc a.active {
+  color: var(--primary); background: rgba(37, 99, 235, 0.1);
+  border-left-color: var(--primary); font-weight: 600;
+}
+.toc .toc-h3 a { padding-left: 24px; font-size: 13px; }
+.content { min-width: 0; }
+.doc {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 48px 56px;
+  box-shadow: var(--shadow);
+  font-size: 16px; line-height: 1.85;
+  overflow-wrap: break-word;
+}
+.doc h1, .doc h2, .doc h3, .doc h4 {
+  color: var(--text); line-height: 1.35; scroll-margin-top: 24px;
+}
+.doc h2 {
+  font-size: 26px; margin: 48px 0 18px; padding-left: 14px;
+  border-left: 5px solid var(--primary);
+}
+.doc h3 { font-size: 20px; margin: 34px 0 12px; color: var(--primary-dark); }
+.doc h4 { font-size: 17px; margin: 24px 0 10px; }
+.doc p { margin: 0 0 16px; }
+.doc ul, .doc ol { margin: 0 0 18px; padding-left: 26px; }
+.doc li { margin: 6px 0; }
+.doc li > ul, .doc li > ol { margin: 6px 0 4px; }
+.doc strong { color: var(--strong); font-weight: 700; }
+.doc code {
+  background: rgba(37, 99, 235, 0.08); color: var(--primary-dark);
+  padding: 2px 6px; border-radius: 5px; font-size: 0.9em;
+  font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+}
+[data-theme="dark"] .doc code { background: rgba(96, 165, 250, 0.14); color: #93c5fd; }
+.doc pre:not(.mermaid) {
+  background: var(--code-bg); color: var(--code-text);
+  padding: 18px 20px; border-radius: 12px; overflow-x: auto;
+  font-size: 14px; line-height: 1.65; margin: 0 0 22px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+.doc pre:not(.mermaid) code {
+  background: none; color: inherit; padding: 0; font-size: inherit;
+  font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+}
+.doc pre.mermaid {
+  background: #fff; border: 1px solid var(--border); border-radius: 12px;
+  padding: 18px; margin: 0 0 24px; overflow-x: auto; text-align: center;
+  font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+  font-size: 13px; line-height: 1.5;
+}
+[data-theme="dark"] .doc pre.mermaid { background: #f8fafc; }
+.doc pre.mermaid-fallback::before {
+  content: "Mermaid 渲染库未加载（可能处于离线环境）。以下为流程图源码：";
+  display: block; margin-bottom: 12px; color: #b45309;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC",
+    "Microsoft YaHei", sans-serif; font-size: 13px; text-align: left;
+}
+.doc .table-wrap {
+  margin: 0 0 22px; overflow-x: auto;
+  border: 1px solid var(--border); border-radius: 12px;
+}
+.doc table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+.doc thead th {
+  background: var(--table-head); color: #fff; text-align: left;
+  padding: 12px 14px; font-weight: 600; white-space: nowrap;
+}
+.doc tbody td {
+  padding: 11px 14px; border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.doc tbody tr:last-child td { border-bottom: none; }
+.doc tbody tr:nth-child(even) { background: var(--table-stripe); }
+.doc tbody tr:hover { background: rgba(37, 99, 235, 0.06); }
+[data-theme="dark"] .doc tbody tr:hover { background: rgba(96, 165, 250, 0.08); }
+.doc blockquote {
+  margin: 0 0 20px; padding: 16px 20px;
+  background: var(--quote-bg); border-left: 5px solid var(--quote-border);
+  border-radius: 0 10px 10px 0;
+}
+.doc blockquote p { margin: 0; }
+.doc hr { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+.doc a { color: var(--primary); text-decoration: none; }
+.doc a:hover { text-decoration: underline; }
+.doc .anchor {
+  margin-left: 8px; color: var(--text-muted); font-weight: 400;
+  opacity: 0; transition: opacity 0.15s;
+}
+.doc h2:hover .anchor, .doc h3:hover .anchor { opacity: 1; }
+.theme-toggle {
+  position: fixed; top: 18px; right: 24px; z-index: 1001;
+  padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  color: #fff; background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-size: 13px; font-family: inherit;
+}
+.theme-toggle:hover { background: rgba(15, 23, 42, 0.9); }
+.back-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 100;
+  padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  color: var(--text); background: var(--card);
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+  font-size: 13px; font-family: inherit;
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+.back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.footer {
+  margin-top: 24px; padding: 18px 8px 0;
+  color: var(--text-muted); font-size: 13px; line-height: 1.7;
+  text-align: center;
+}
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; padding: 20px 16px 60px; gap: 20px; }
+  .toc { position: static; max-height: 42vh; }
+  .doc { padding: 30px 22px; border-radius: 14px; }
+  .hero { padding: 56px 20px 48px; }
+  .theme-toggle { top: 12px; right: 12px; }
+  .doc h2 { font-size: 23px; margin-top: 38px; }
+  .doc h3 { font-size: 18px; }
+}
+@media print {
+  .sidebar, .theme-toggle, .back-top, .reading-progress { display: none !important; }
+  body { background: #fff; }
+  .hero { background: #1e3a8a; padding: 28px 24px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .layout { display: block; max-width: none; padding: 0; }
+  .doc { border: none; box-shadow: none; padding: 24px 0; }
+  .doc h2, .doc h3 { break-after: avoid; }
+  .doc pre, .doc blockquote, .doc .table-wrap { break-inside: avoid; }
+}
+
+</style>
+</head>
+<body>
+<div class="reading-progress" id="progress"></div>
+<button class="theme-toggle" id="themeToggle" type="button">深色模式</button>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">代码分析报告</span>
+    <h1>swift_api_pull_objects_optimized.py 脚本分析报告</h1>
+    <p class="hero-subtitle">数据安全审计 · 函数说明 · 运行流程</p>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav class="toc" aria-label="目录">
+      <div class="toc-title">目录</div>
+      <ul class="toc-list"><li class="toc-h2"><a href="#sec-1">1. 执行摘要（给客户的结论）</a></li><li class="toc-h3"><a href="#sec-2">删除风险总览</a></li><li class="toc-h2"><a href="#sec-3">2. 脚本是做什么的</a></li><li class="toc-h3"><a href="#sec-4">2.1 输入</a></li><li class="toc-h3"><a href="#sec-5">2.2 输出</a></li><li class="toc-h3"><a href="#sec-6">2.3 脚本不做什么</a></li><li class="toc-h2"><a href="#sec-7">3. 总体运行流程图</a></li><li class="toc-h3"><a href="#sec-8">3.1 Mermaid 流程图</a></li><li class="toc-h3"><a href="#sec-9">3.2 文字版流程</a></li><li class="toc-h3"><a href="#sec-10">3.3 数据流简图</a></li><li class="toc-h2"><a href="#sec-11">4. 单容器拉取流程图</a></li><li class="toc-h3"><a href="#sec-12">4.1 Mermaid 流程图</a></li><li class="toc-h3"><a href="#sec-13">4.2 文字版流程</a></li><li class="toc-h2"><a href="#sec-14">5. 函数详解</a></li><li class="toc-h3"><a href="#sec-15">5.1 日志与基础工具</a></li><li class="toc-h3"><a href="#sec-16">5.2 配置与 URL 校验</a></li><li class="toc-h3"><a href="#sec-17">5.3 容器列表与容器名校验</a></li><li class="toc-h3"><a href="#sec-18">5.4 输出文件命名</a></li><li class="toc-h3"><a href="#sec-19">5.5 HTTP 请求与认证</a></li><li class="toc-h3"><a href="#sec-20">5.6 JSON 解析与对象数据严格校验</a></li><li class="toc-h3"><a href="#sec-21">5.7 本地输出与断点管理</a></li><li class="toc-h3"><a href="#sec-22">5.8 核心流程</a></li><li class="toc-h2"><a href="#sec-23">6. 删除与写入行为专项审计</a></li><li class="toc-h3"><a href="#sec-24">6.1 全部文件/网络写操作清单</a></li><li class="toc-h3"><a href="#sec-25">6.2 关键结论</a></li><li class="toc-h3"><a href="#sec-26">6.3 是否存在"误删"风险</a></li><li class="toc-h2"><a href="#sec-27">7. 断点续传与一致性机制</a></li><li class="toc-h3"><a href="#sec-28">7.1 断点如何工作</a></li><li class="toc-h3"><a href="#sec-29">7.2 at-least-once（至少一次）语义</a></li><li class="toc-h3"><a href="#sec-30">7.3 续传一致性检查</a></li><li class="toc-h2"><a href="#sec-31">8. 错误处理与退出码</a></li><li class="toc-h3"><a href="#sec-32">8.1 容器失败码（日志中的 <code>code=</code>）</a></li><li class="toc-h3"><a href="#sec-33">8.2 进程退出码</a></li><li class="toc-h2"><a href="#sec-34">9. 安全设计与使用建议</a></li><li class="toc-h3"><a href="#sec-35">9.1 脚本已有的安全设计</a></li><li class="toc-h3"><a href="#sec-36">9.2 客户使用建议</a></li><li class="toc-h2"><a href="#sec-37">10. 总结</a></li></ul>
+    </nav>
+  </aside>
+  <main class="content">
+    <article class="doc">
+<ul><li>分析对象：<code>swift_api_pull_objects_optimized.py</code>（当前工作区版本，共 1179 行）</li><li>分析日期：2026-12-02</li><li>适用场景：从 OpenStack Swift 2.2 对象存储批量拉取"对象清单"，供后续迁移/盘点使用</li></ul>
+<hr>
+<h2 id="sec-1">1. 执行摘要（给客户的结论）<a class="anchor" href="#sec-1" aria-hidden="true">#</a></h2>
+<p><strong>一句话结论：本脚本是一个"只读清单拉取工具"，不会删除、修改或移动 Swift 服务端上的任何对象或容器，也不存在删除本地业务数据的行为。</strong></p>
+<p>核心事实：</p>
+<ol><li>脚本对 Swift 服务端只发送两类请求：<ul><li><code>POST</code> 到 Keystone 认证地址：仅用于获取访问令牌（token）；</li><li><code>GET</code> 到 Swift 列举地址：仅用于读取对象元数据清单。</li><li><strong>脚本中没有任何 <code>DELETE</code> 请求</strong>，也没有上传、覆盖对象内容的请求。</li></ul></li><li>脚本不下载对象内容，只读取对象的五个元数据字段：<code>name</code>、<code>hash</code>、<code>bytes</code>、<code>content_type</code>、<code>last_modified</code>。</li><li>本地唯一的删除动作是 <code>write_marker_atomic()</code> 异常清理时删除<strong>脚本自己创建的临时文件</strong>（<code>os.unlink(tmp_path)</code>），不会删除用户的 <code>.list</code>、<code>.marker</code> 或其他文件。</li><li>本地唯一会"覆盖"的是 <code>.marker</code> 断点状态文件（原子覆盖，属于脚本正常工作方式），以及 <code>.list</code> 会"追加"写入。两者都是脚本的输出文件，不是业务数据。</li></ol>
+<h3 id="sec-2">删除风险总览<a class="anchor" href="#sec-2" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>检查项</th><th>结论</th><th>说明</th></tr></thead><tbody><tr><td>删除 Swift 对象</td><td>不存在</td><td>无 <code>DELETE</code> 请求，只有 <code>GET</code> 列举</td></tr><tr><td>删除 Swift 容器</td><td>不存在</td><td>无容器删除 API 调用</td></tr><tr><td>修改对象内容</td><td>不存在</td><td>不下载、不上传、不写入对象存储</td></tr><tr><td>删除本地业务文件</td><td>不存在</td><td>无 <code>os.remove</code>、无 <code>shutil.rmtree</code></td></tr><tr><td>清空 <code>.list</code></td><td>不存在</td><td><code>.list</code> 只以追加模式打开</td></tr><tr><td>覆盖 <code>.marker</code></td><td>存在（设计行为）</td><td>原子替换断点状态文件，用于续传</td></tr><tr><td>删除临时文件</td><td>存在（仅自身临时文件）</td><td>失败清理 <code>mkstemp</code> 创建的 <code>.swift-marker-*.tmp</code></td></tr><tr><td>删除输出文件</td><td>不存在</td><td>脚本不清理旧任务文件，需调用方人工管理</td></tr></tbody></table></div>
+<blockquote><p>重点标注：<strong>脚本没有删除数据行为。</strong> 唯一需要客户知悉的本地写操作是"追加 <code>.list</code>"和"覆盖 <code>.marker</code>"，这两者都是脚本的预期输出，不是删除业务数据。</p></blockquote>
+<hr>
+<h2 id="sec-3">2. 脚本是做什么的<a class="anchor" href="#sec-3" aria-hidden="true">#</a></h2>
+<h3 id="sec-4">2.1 输入<a class="anchor" href="#sec-4" aria-hidden="true">#</a></h3>
+<p>脚本需要一个参数：容器列表文件路径。</p>
+<pre><code class="language-bash">python3 swift_api_pull_objects_optimized.py &lt;container_list_file&gt;</code></pre>
+<p>容器列表文件格式：</p>
+<ul><li>UTF-8 文本，每行一个 Swift 容器名；</li><li>空行和以 <code>#</code> 开头的行会被忽略；</li><li>重复容器名按首次出现顺序去重；</li><li>行尾的 CR/LF 会被去除，行内空白保留。</li></ul>
+<p>脚本还需要以下环境变量（缺失任一即报错退出）：</p>
+<div class="table-wrap"><table><thead><tr><th>环境变量</th><th>是否必需</th><th>作用</th></tr></thead><tbody><tr><td><code>SWIFT_TENANT_NAME</code></td><td>必需</td><td>Keystone 租户名</td></tr><tr><td><code>SWIFT_USER_NAME</code></td><td>必需</td><td>用户名</td></tr><tr><td><code>SWIFT_PASS</code></td><td>必需</td><td>密码（仅内存使用，不写日志、不落盘）</td></tr><tr><td><code>SWIFT_ACCOUNT_ID</code></td><td>必需（兼容保留）</td><td>当前实现不参与认证或 URL 构造</td></tr><tr><td><code>SWIFT_AUTH_URL</code></td><td>必需</td><td>Keystone v2 认证地址</td></tr><tr><td><code>SWIFT_STORAGE_URL</code></td><td>可选</td><td>直接指定对象存储地址；不填则从认证响应中提取</td></tr><tr><td><code>SWIFT_LIMIT</code></td><td>可选</td><td>每页对象数，默认 10000，合法范围 1..10000</td></tr><tr><td><code>SWIFT_RETRIES</code></td><td>可选</td><td>网络/协议错误重试次数，默认 3，钳制 0..100</td></tr><tr><td><code>SWIFT_AUTH_RETRIES</code></td><td>可选</td><td>连续认证失败上限，默认 3，钳制 0..100</td></tr><tr><td><code>SWIFT_PAGE_AUTH_RETRIES</code></td><td>可选</td><td>单页 401/403 重认证上限，默认 3，钳制 0..100</td></tr><tr><td><code>SWIFT_TIMEOUT</code></td><td>可选</td><td>连接/读取超时秒数，默认 60</td></tr></tbody></table></div>
+<h3 id="sec-5">2.2 输出<a class="anchor" href="#sec-5" aria-hidden="true">#</a></h3>
+<p>脚本在当前工作目录为每个容器生成两个文件：</p>
+<div class="table-wrap"><table><thead><tr><th>输出文件</th><th>内容</th><th>写入方式</th></tr></thead><tbody><tr><td><code>&lt;basename&gt;.list</code></td><td>JSONL 对象清单，每行包含五个固定字段</td><td><strong>只追加</strong>，整页写入后 <code>fsync</code></td></tr><tr><td><code>&lt;basename&gt;.marker</code></td><td>单行 JSON 断点，包含最后对象名、更新时间、limit、本页条数</td><td><strong>原子覆盖</strong>（临时文件 + <code>os.replace</code>）</td></tr></tbody></table></div>
+<p>容器名如果本身不适合作为文件名，会被安全映射（例如百分号编码、截断加 SHA-256 摘要），映射结果会打印到 stderr。输出文件位于当前工作目录，脚本不会递归扫描或写入其他目录。</p>
+<h3 id="sec-6">2.3 脚本不做什么<a class="anchor" href="#sec-6" aria-hidden="true">#</a></h3>
+<ul><li>不下载对象内容；</li><li>不上传、不修改、不删除 Swift 对象；</li><li>不删除 Swift 容器；</li><li>不清空旧的 <code>.list</code>；</li><li>不主动删除 <code>.marker</code>；</li><li>不删除任何用户文件；</li><li>不提供跨进程锁，同一容器不应并发运行多个实例。</li></ul>
+<hr>
+<h2 id="sec-7">3. 总体运行流程图<a class="anchor" href="#sec-7" aria-hidden="true">#</a></h2>
+<h3 id="sec-8">3.1 Mermaid 流程图<a class="anchor" href="#sec-8" aria-hidden="true">#</a></h3>
+<pre class="mermaid">flowchart TD
+    A["启动脚本&lt;br/&gt;python3 swift_api_pull_objects_optimized.py 容器列表文件"] --&gt; B["configure_stderr&lt;br/&gt;设置日志安全编码"]
+    B --&gt; C{"参数数量是否为 1？"}
+    C -- "否" --&gt; C1["打印用法&lt;br/&gt;退出码 2"]
+    C -- "是" --&gt; D["load_config&lt;br/&gt;读取并校验环境变量"]
+    D --&gt; E{"配置是否有效？"}
+    E -- "否" --&gt; E1["退出码 1"]
+    E -- "是" --&gt; F["list_containers&lt;br/&gt;读取容器列表文件"]
+    F --&gt; G{"读取是否成功？"}
+    G -- "否" --&gt; G1["退出码 1"]
+    G -- "是" --&gt; H{"容器列表是否为空？"}
+    H -- "是" --&gt; H1["提示后退出码 0"]
+    H -- "否" --&gt; I["validate_container_name&lt;br/&gt;逐个校验容器名"]
+    I --&gt; J{"是否存在合法容器？"}
+    J -- "否" --&gt; J1["退出码 1"]
+    J -- "是" --&gt; K["assign_output_basenames&lt;br/&gt;分配安全且唯一的输出文件名"]
+    K --&gt; L["打印容器名映射日志"]
+    L --&gt; M["逐个容器调用 pull_container"]
+    M --&gt; N["汇总各容器处理结果"]
+    N --&gt; O{"是否存在失败？"}
+    O -- "是" --&gt; O1["退出码 1"]
+    O -- "否" --&gt; O2["退出码 0"]</pre>
+<h3 id="sec-9">3.2 文字版流程<a class="anchor" href="#sec-9" aria-hidden="true">#</a></h3>
+<ol><li><strong>设置日志环境</strong>：<code>configure_stderr()</code> 确保日志编码不兼容时使用反斜杠转义，避免日志本身导致程序崩溃。</li><li><strong>检查参数</strong>：必须且只能有一个参数（容器列表文件）。参数不对打印用法并返回退出码 2。</li><li><strong>加载配置</strong>：<code>load_config()</code> 检查必需环境变量、校验认证 URL 和存储 URL、钳制分页/重试/超时参数。失败返回退出码 1。</li><li><strong>读取容器列表</strong>：<code>list_containers()</code> 逐行读取，跳过空行和注释，去重并保持顺序。读取失败返回退出码 1；空列表直接成功退出（退出码 0）。</li><li><strong>校验容器名</strong>：<code>validate_container_name()</code> 按 Swift 2.2 约束检查每个容器名。非法名称记录日志并跳过；如果一个合法容器都没有，返回退出码 1。</li><li><strong>分配输出文件名</strong>：<code>assign_output_basenames()</code> 为每个容器生成安全、唯一的输出基名，避免路径穿越、Windows 保留名、超长文件名以及名称冲突。</li><li><strong>逐个容器拉取</strong>：对每个合法容器调用 <code>pull_container()</code>。任何容器失败都会让最终退出码变为 1，但不会影响其他容器继续处理。</li><li><strong>汇总退出码</strong>：全部成功返回 0；存在失败返回 1。</li></ol>
+<h3 id="sec-10">3.3 数据流简图<a class="anchor" href="#sec-10" aria-hidden="true">#</a></h3>
+<pre class="mermaid">flowchart LR
+    A["容器列表文件"] --&gt; P["本脚本主流程"]
+    K["Keystone 认证服务"] -- "POST 认证（只读认证）" --&gt; P
+    S["Swift 对象存储"] -- "GET 列举（只读）" --&gt; P
+    P -- "追加写入" --&gt; L[".list 对象清单"]
+    P -- "原子覆盖" --&gt; M[".marker 断点"]
+    P -. "日志、告警、文件名映射" .-&gt; E["stderr"]</pre>
+<hr>
+<h2 id="sec-11">4. 单容器拉取流程图<a class="anchor" href="#sec-11" aria-hidden="true">#</a></h2>
+<h3 id="sec-12">4.1 Mermaid 流程图<a class="anchor" href="#sec-12" aria-hidden="true">#</a></h3>
+<pre class="mermaid">flowchart TD
+    A["pull_container 开始"] --&gt; B["read_marker&lt;br/&gt;读取 .marker 断点"]
+    B --&gt; C{"是否存在有效断点？"}
+    C -- "是" --&gt; D{".list 是否存在且非空？"}
+    D -- "否" --&gt; D1["拒绝续传&lt;br/&gt;返回失败码 1"]
+    D -- "是" --&gt; E["从断点 marker 之后继续"]
+    C -- "否" --&gt; F{".list 是否已经非空？"}
+    F -- "是" --&gt; F1["告警：将从容器起点重拉&lt;br/&gt;可能产生重复记录"]
+    F -- "否" --&gt; G["从容器起点开始"]
+    F1 --&gt; G
+    E --&gt; H["auth_with_retries&lt;br/&gt;Keystone 认证（带重试）"]
+    G --&gt; H
+    H --&gt; I{"认证是否成功？"}
+    I -- "否" --&gt; I1["返回失败码 2"]
+    I -- "是" --&gt; J["build_page_url&lt;br/&gt;构造 GET 列举 URL&lt;br/&gt;format=json&amp;limit=N&amp;marker=..."]
+    J --&gt; K["request&lt;br/&gt;发送 HTTP GET（携带 X-Auth-Token）"]
+    K --&gt; L{"响应类型"}
+    L -- "网络/协议错误" --&gt; M{"重试是否耗尽？"}
+    M -- "否" --&gt; K
+    M -- "是" --&gt; M1["返回失败码 1"]
+    L -- "HTTP 200" --&gt; N["parse_objects&lt;br/&gt;严格解析并校验整页"]
+    N --&gt; O{"解析是否成功？"}
+    O -- "否" --&gt; M
+    O -- "是" --&gt; P{"本页条数"}
+    P -- "0 条" --&gt; P1["正常完成&lt;br/&gt;返回 0"]
+    P -- "非空" --&gt; Q["write_list_page&lt;br/&gt;追加写 .list 并 fsync"]
+    Q --&gt; R{"写入是否成功？"}
+    R -- "否" --&gt; R1["返回失败码 1"]
+    R -- "是" --&gt; S["write_marker_atomic&lt;br/&gt;临时文件 + os.replace 原子覆盖 .marker"]
+    S --&gt; T{"写入是否成功？"}
+    T -- "否" --&gt; T1["返回失败码 1"]
+    T -- "是" --&gt; U["更新内存 marker 和计数&lt;br/&gt;进入下一页"]
+    U --&gt; J
+    L -- "HTTP 204" --&gt; P1
+    L -- "HTTP 401/403" --&gt; V{"本页认证重试是否耗尽？"}
+    V -- "是" --&gt; V1["返回失败码 3"]
+    V -- "否" --&gt; W["重新执行认证"]
+    W --&gt; W1{"认证是否成功？"}
+    W1 -- "否" --&gt; I1
+    W1 -- "是" --&gt; J
+    L -- "HTTP 404" --&gt; X["返回失败码 4&lt;br/&gt;容器不存在或无权访问"]
+    L -- "其他状态码" --&gt; M</pre>
+<h3 id="sec-13">4.2 文字版流程<a class="anchor" href="#sec-13" aria-hidden="true">#</a></h3>
+<ol><li>根据输出基名确定 <code>.list</code> 和 <code>.marker</code> 路径。</li><li>读取 <code>.marker</code>：<ul><li>有有效断点：检查 <code>.list</code> 是否存在且非空；不满足则拒绝续传，避免生成缺少前半部分的清单；</li><li>无有效断点但 <code>.list</code> 非空：告警并从容器起点重新拉取（可能产生重复记录）；</li><li>两者都没有：从容器起点开始。</li></ul></li><li>进行 Keystone 认证，失败按配置重试，达到上限返回失败码 2。</li><li>进入翻页循环：<ul><li>构造 <code>format=json&amp;limit=&lt;每页条数&gt;&amp;marker=&lt;断点&gt;</code> 的列举 URL；</li><li>发送只读 <code>GET</code> 请求；</li><li>网络/协议错误：按 <code>SWIFT_RETRIES</code> 重试，耗尽返回 1；</li><li>HTTP 200：严格解析整页，任何字段或顺序不合法整页失败并重试；解析成功后：<ul><li>空页：视为拉取完成，返回 0；</li><li>非空页：先把整页追加到 <code>.list</code> 并落盘，再把"本页最后对象名"原子写入 <code>.marker</code>，然后继续下一页；</li></ul></li><li>HTTP 204：视为正常到底，返回 0；</li><li>HTTP 401/403：重新认证，超过单页上限返回 3，认证失败返回 2；</li><li>HTTP 404：容器不存在或无权访问，返回 4；</li><li>其他状态码：按 <code>SWIFT_RETRIES</code> 重试，耗尽返回 1。</li></ul></li></ol>
+<hr>
+<h2 id="sec-14">5. 函数详解<a class="anchor" href="#sec-14" aria-hidden="true">#</a></h2>
+<p>以下按功能分组说明每个函数的作用。所有函数均不包含删除业务数据的行为；涉及写文件的函数会在"数据影响"中明确标注。</p>
+<h3 id="sec-15">5.1 日志与基础工具<a class="anchor" href="#sec-15" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>函数</th><th>作用（通俗说明）</th><th>数据影响</th></tr></thead><tbody><tr><td><code>sanitize_log(value, max_chars=512)</code></td><td>把任意内容转成单行、安全的日志文本。会转义反斜杠、双引号、控制字符、零宽字符、双向控制字符、BOM、孤立代理项等，防止终端转义注入和日志伪造；过长内容会截断。</td><td>只生成字符串，不写文件</td></tr><tr><td><code>log(message)</code></td><td>把日志写到 stderr，并调用 <code>sanitize_log</code>。日志写入失败也不会影响主流程。</td><td>只写 stderr，不碰数据文件</td></tr><tr><td><code>configure_stderr()</code></td><td>设置 stderr 在编码不兼容时使用反斜杠转义，而不是抛异常。</td><td>只影响日志输出</td></tr><tr><td><code>to_int(value, default)</code></td><td>把字符串转成整数；转不了就返回默认值。用于读取环境变量中的数字。</td><td>纯计算</td></tr><tr><td><code>clamp_int(value, default, minimum, maximum)</code></td><td>先转整数，再把结果限制在 <code>[minimum, maximum]</code> 范围内。用于重试次数等参数的安全钳制。</td><td>纯计算</td></tr></tbody></table></div>
+<h3 id="sec-16">5.2 配置与 URL 校验<a class="anchor" href="#sec-16" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>函数</th><th>作用（通俗说明）</th><th>数据影响</th></tr></thead><tbody><tr><td><code>parse_http_url(url, allow_query)</code></td><td>URL"安检员"：只允许 http/https；拒绝空 URL、缺少主机名、内嵌用户名/密码、fragment、不允许的 query、非法端口、空白或控制字符、非 ASCII 的 path/query。</td><td>纯校验，不发请求</td></tr><tr><td><code>load_config()</code></td><td>读取环境变量并校验：必需变量缺一即失败；校验 <code>SWIFT_AUTH_URL</code> 和可选的 <code>SWIFT_STORAGE_URL</code>；对 HTTP 明文地址给出告警；把 <code>SWIFT_LIMIT</code> 限制到 1..10000；把超时限制到 1..3600；把各重试次数限制到 0..100。成功返回配置字典，失败返回 <code>None</code>。</td><td>只读环境变量，不写文件</td></tr></tbody></table></div>
+<h3 id="sec-17">5.3 容器列表与容器名校验<a class="anchor" href="#sec-17" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>函数</th><th>作用（通俗说明）</th><th>数据影响</th></tr></thead><tbody><tr><td><code>list_containers(path)</code></td><td>读取容器列表文件：跳过空行和以 <code>#</code> 开头的注释行；按首次出现顺序去重；使用 <code>utf-8-sig</code> 自动去除 BOM。文件不存在或读取失败返回 <code>(False, [])</code>。</td><td>只读文件</td></tr><tr><td><code>validate_container_name(name)</code></td><td>按 Swift 2.2 约束校验容器名：非空字符串、合法 UTF-8、不含 NUL、不含 <code>/</code>、不能是 <code>.</code> 或 <code>..</code>、UTF-8 字节长度不超过 256。合法返回 <code>None</code>，否则返回原因。</td><td>纯校验</td></tr></tbody></table></div>
+<h3 id="sec-18">5.4 输出文件命名<a class="anchor" href="#sec-18" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>函数</th><th>作用（通俗说明）</th><th>数据影响</th></tr></thead><tbody><tr><td><code>name_digest(name)</code></td><td>计算容器名的 SHA-256 十六进制摘要。孤立代理项等特殊字符也能稳定处理。</td><td>纯计算</td></tr><tr><td><code>is_safe_filename(name)</code></td><td>判断一个名字能否直接作为输出文件基名：拒绝 <code>.</code>、<code>..</code>、超长（&gt;240 字节）、以点或空白结尾、Windows 保留名（如 CON、COM1）、路径分隔符和 Windows 非法字符、控制/格式/代理/行分隔类字符。</td><td>纯校验</td></tr><tr><td><code>preferred_basename(name)</code></td><td>生成首选输出基名：安全名原样使用；否则用 <code>quote(name, safe="")</code> 做百分号编码；仍不安全则截断并追加 SHA-256 前缀；最后用 <code>obj~&lt;完整摘要&gt;</code> 兜底。返回 <code>(基名, 是否经过映射)</code>。</td><td>纯计算</td></tr><tr><td><code>assign_output_basenames(names)</code></td><td>为所有容器分配唯一、稳定、安全的输出基名。先预留所有"原样安全"的名字，再处理映射名，避免映射名抢占安全名；冲突时用不同长度的 SHA-256 前缀消歧。</td><td>纯计算，不创建文件</td></tr></tbody></table></div>
+<h3 id="sec-19">5.5 HTTP 请求与认证<a class="anchor" href="#sec-19" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>函数</th><th>作用（通俗说明）</th><th>数据影响</th></tr></thead><tbody><tr><td><code>request(cfg, method, url, headers=None, body=None)</code></td><td>通用 HTTP(S) 请求器：校验 URL、处理主机名 IDNA 编码、自动补 <code>Host</code> 和 <code>Accept-Encoding: identity</code>、支持超时、限制响应体最大 128 MiB、统一捕获网络/协议/解码异常。返回 <code>(状态码, 响应文本)</code> 或 <code>("NET_ERROR", None)</code>。</td><td><strong>只发请求，不写本地文件</strong>；本脚本只传入 GET 和 POST</td></tr><tr><td><code>auth(cfg, storage_url)</code></td><td>执行 Keystone v2.0 认证：POST 租户名和用户名/密码，解析响应中的 token 与 <code>serviceCatalog</code>。校验 token 为可见 ASCII 且不超过 8192 字节；不记录认证响应体和 token。若配置了 <code>SWIFT_STORAGE_URL</code>，校验后直接使用；否则从 <code>serviceCatalog</code> 中寻找 <code>object-store</code> 类型的 <code>publicURL</code>/<code>internalURL</code>。</td><td>只发送认证请求；不写文件</td></tr><tr><td><code>auth_with_retries(cfg, storage_url, container_name)</code></td><td>在 <code>auth()</code> 外包一层重试：认证成功返回 <code>(token, storage_url, 0)</code>；连续失败达到 <code>SWIFT_AUTH_RETRIES</code> 上限则放弃；每次认证序列的计数独立重置。</td><td>只发认证请求</td></tr><tr><td><code>build_page_url(storage_url, container_name, limit, marker)</code></td><td>构造 Swift JSON 平铺列举 URL：容器名整体百分号编码；marker 也编码一次；请求中不带 <code>delimiter</code>/<code>path</code>，因此不会出现子目录占位记录。</td><td>纯字符串拼接</td></tr></tbody></table></div>
+<h3 id="sec-20">5.6 JSON 解析与对象数据严格校验<a class="anchor" href="#sec-20" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>函数</th><th>作用（通俗说明）</th><th>数据影响</th></tr></thead><tbody><tr><td><code>_reject_json_constant(value)</code></td><td>拒绝 JSON 中的 <code>NaN</code>、<code>Infinity</code> 等非标准常量，避免解析出不可靠数值。</td><td>纯校验</td></tr><tr><td><code>strict_json_loads(text)</code></td><td>严格解析 JSON；失败返回 <code>(None, 错误信息)</code>。错误信息会先经过日志安全转义。</td><td>纯解析</td></tr><tr><td><code>validate_object_name(name)</code></td><td>按 Swift 2.2 约束校验对象名：非空字符串、合法 UTF-8、不含 NUL、UTF-8 字节长度不超过 1024。</td><td>纯校验</td></tr><tr><td><code>utf8_length(value)</code></td><td>返回字符串的 UTF-8 字节数；包含孤立代理项等无法编码的情况返回 -1。</td><td>纯计算</td></tr><tr><td><code>parse_objects(body, limit, marker)</code></td><td>严格解析一页对象清单：顶层必须是数组且条数不超过 limit；每条必须是对象；<code>name</code> 必须合法且页内严格递增、首条必须大于 marker；<code>hash</code>/<code>content_type</code>/<code>last_modified</code> 必须为字符串且长度合法；<code>bytes</code> 必须是非布尔整数且在 0..2^63-1。任何一项不合法都会让<strong>整页失败</strong>，绝不静默丢弃对象。只保留五个字段。</td><td>纯解析，不写文件</td></tr></tbody></table></div>
+<h3 id="sec-21">5.7 本地输出与断点管理<a class="anchor" href="#sec-21" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>函数</th><th>作用（通俗说明）</th><th>数据影响</th></tr></thead><tbody><tr><td><code>serialize_list_entry(entry)</code></td><td>把一条对象记录序列化成 <code>.list</code> 的一行 JSON，字段顺序固定为 <code>name, hash, bytes, content_type, last_modified</code>；非 ASCII 字符原样保留（UTF-8），不转义成 <code>\uXXXX</code>。</td><td>纯序列化</td></tr><tr><td><code>serialize_marker(marker, limit, count)</code></td><td>构造 <code>.marker</code> 的单行 JSON：最后对象名、UTC 更新时间、limit、本页条数。</td><td>纯序列化</td></tr><tr><td><code>read_marker(marker_file)</code></td><td>读取断点：文件不存在、为空、超过 64 KiB、JSON 非法、marker 字段不是合法对象名时，均按"无断点"处理并给出告警。</td><td><strong>只读</strong></td></tr><tr><td><code>local_file_nonempty(path)</code></td><td>判断文件是否存在且非空；无法读取时返回 <code>False</code>。</td><td>只读</td></tr><tr><td><code>check_resume_state(list_file)</code></td><td>有断点时检查 <code>.list</code> 是否存在且非空；正常返回 <code>None</code>，否则返回原因。用于防止续传时清单缺少前半部分。</td><td>只读</td></tr><tr><td><code>fsync_directory(path)</code></td><td>尽力把目录项刷新到磁盘（新建/重命名文件后使用），失败忽略。</td><td>只刷盘，不改内容</td></tr><tr><td><code>write_list_page(list_file, entries)</code></td><td><strong>追加</strong>写入一页记录：先整页序列化；如果已有 <code>.list</code> 末尾缺换行，先补一个换行避免粘连；再以追加模式写入并 <code>flush</code>+<code>fsync</code>，最后尽力 <code>fsync</code> 目录。失败返回 <code>False</code>。</td><td><strong>只追加，不覆盖、不清空、不删除</strong></td></tr><tr><td><code>write_marker_atomic(marker_file, marker, limit, count)</code></td><td>原子更新断点：先写同目录临时文件，<code>fsync</code> 后用 <code>os.replace</code> 原子替换 <code>.marker</code>；继承原 marker 权限或按 umask 设置权限；异常时删除<strong>自己创建的临时文件</strong>。失败返回 <code>False</code>。</td><td><strong>覆盖 <code>.marker</code> 状态文件</strong>；删除的仅是自身临时文件</td></tr></tbody></table></div>
+<h3 id="sec-22">5.8 核心流程<a class="anchor" href="#sec-22" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>函数</th><th>作用（通俗说明）</th><th>数据影响</th></tr></thead><tbody><tr><td><code>pull_container(cfg, name, basename)</code></td><td>单个容器的完整拉取流程：读断点、做续传一致性检查、认证、循环翻页、严格解析、追加 <code>.list</code>、原子更新 <code>.marker</code>，并处理网络错误/401/403/404/其他状态码。返回 0 成功、1 重试/写入/本地状态失败、2 认证失败、3 单页授权拒绝达上限、4 容器不存在或无权访问。</td><td>只追加 <code>.list</code>、覆盖 <code>.marker</code>；不删除业务文件</td></tr><tr><td><code>main(argv)</code></td><td>程序入口：参数检查、加载配置、读取容器列表、校验容器名、分配输出名、逐容器调用 <code>pull_container</code>、汇总失败并返回退出码。</td><td>不直接删除或清空任何文件</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-23">6. 删除与写入行为专项审计<a class="anchor" href="#sec-23" aria-hidden="true">#</a></h2>
+<h3 id="sec-24">6.1 全部文件/网络写操作清单<a class="anchor" href="#sec-24" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>位置</th><th>操作</th><th>作用对象</th><th>性质</th><th>是否删除数据</th></tr></thead><tbody><tr><td><code>auth()</code> → <code>request()</code></td><td>HTTP <code>POST</code></td><td>Keystone 认证服务</td><td>认证请求</td><td>否</td></tr><tr><td><code>pull_container()</code> → <code>request()</code></td><td>HTTP <code>GET</code></td><td>Swift 列举接口</td><td>只读查询</td><td>否</td></tr><tr><td><code>write_list_page()</code></td><td><code>open(list_file, "a")</code> + <code>write</code> + <code>fsync</code></td><td><code>&lt;basename&gt;.list</code></td><td>追加写入</td><td>否</td></tr><tr><td><code>write_marker_atomic()</code></td><td><code>tempfile.mkstemp()</code></td><td><code>.swift-marker-*.tmp</code></td><td>新建临时文件</td><td>否</td></tr><tr><td><code>write_marker_atomic()</code></td><td><code>os.replace(tmp_path, marker_file)</code></td><td><code>&lt;basename&gt;.marker</code></td><td>原子覆盖旧断点</td><td>覆盖状态文件，不是业务数据</td></tr><tr><td><code>write_marker_atomic()</code></td><td><code>os.unlink(tmp_path)</code>（仅异常路径）</td><td>自己创建的临时文件</td><td>清理临时文件</td><td><strong>是，但只删除自身临时文件</strong></td></tr><tr><td><code>main()</code> / <code>pull_container()</code></td><td>无删除调用</td><td>—</td><td>—</td><td>否</td></tr></tbody></table></div>
+<h3 id="sec-25">6.2 关键结论<a class="anchor" href="#sec-25" aria-hidden="true">#</a></h3>
+<ol><li><strong>没有任何 Swift <code>DELETE</code> 请求。</strong> 脚本中的 HTTP 方法只有认证用的 <code>POST</code> 和列举用的 <code>GET</code>。即使脚本被错误参数触发，也不可能通过 Swift API 删除对象或容器。</li><li><strong>没有 <code>os.remove</code>、没有 <code>shutil.rmtree</code>、没有对 <code>.list</code> 的截断写入。</strong> 全脚本唯一的删除语句是 <code>write_marker_atomic()</code> 第 747 行的 <code>os.unlink(tmp_path)</code>，删除对象是 <code>mkstemp</code> 刚创建的临时文件，路径由脚本自己控制。</li><li><strong><code>.list</code> 只追加。</strong> 以 <code>"a"</code> 模式打开，不会清空已有内容；如果已有文件末尾缺少换行，脚本会补一个换行后继续追加，避免半行记录与后续记录粘连。</li><li><strong><code>.marker</code> 会被覆盖。</strong> 这是断点续传的设计要求：每次成功写入一页 <code>.list</code> 后，用新的断点覆盖旧断点。覆盖的是脚本生成的状态文件，不是业务数据。若客户工作目录中已有同名重要文件，建议在专用目录运行，避免误覆盖。</li><li><strong>脚本不清理旧任务文件。</strong> 开始全新任务时清空 <code>.list</code> 和移除 <code>.marker</code> 是<strong>调用方/运维人员的手工操作</strong>，脚本自身不会执行，也不建议由脚本自动执行（脚本注释中也明确说明了这一点）。</li><li><strong>断点不一致时"拒绝续传"而不是删除。</strong> 如果 <code>.marker</code> 有效但 <code>.list</code> 缺失或为空，脚本返回失败码 1，并提示恢复 <code>.list</code> 或人工删除 <code>.marker</code>，不会自动删除任何文件。</li></ol>
+<h3 id="sec-26">6.3 是否存在"误删"风险<a class="anchor" href="#sec-26" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>场景</th><th>风险判断</th><th>说明</th></tr></thead><tbody><tr><td>正常拉取对象清单</td><td>无</td><td>只读 Swift，不删除对象</td></tr><tr><td>容器不存在 / 无权限</td><td>无</td><td>记录 404 并跳过，不删除任何东西</td></tr><tr><td>网络中断后重启</td><td>无删除</td><td>从 <code>.marker</code> 续传，最多产生重复清单行</td></tr><tr><td>本地磁盘写满</td><td>无删除</td><td>写入失败返回 1；不会清理旧 <code>.list</code></td></tr><tr><td><code>.marker</code> 写入失败</td><td>无业务删除</td><td>删除自身临时文件；旧 <code>.marker</code> 保持不变（<code>os.replace</code> 失败前不会替换）</td></tr><tr><td>输出文件名与已有文件同名</td><td>有覆盖风险（仅 <code>.marker</code>）</td><td><code>.list</code> 追加、<code>.marker</code> 覆盖；建议使用专用目录</td></tr><tr><td><code>.list</code> 是符号链接</td><td>有写入路径风险</td><td>追加写入会跟随符号链接，可能写入链接目标；建议避免符号链接</td></tr><tr><td>同一容器并发运行多个实例</td><td>可能产生重复/交错记录</td><td>脚本没有跨进程锁，应避免并发</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-27">7. 断点续传与一致性机制<a class="anchor" href="#sec-27" aria-hidden="true">#</a></h2>
+<h3 id="sec-28">7.1 断点如何工作<a class="anchor" href="#sec-28" aria-hidden="true">#</a></h3>
+<ul><li>每成功拉取一页非空数据：<ol><li>先追加整页到 <code>.list</code> 并 <code>fsync</code>；</li><li>再把本页最后一条对象名写入 <code>.marker</code>（原子覆盖）；</li><li>下一页请求携带该对象名作为 <code>marker</code>。</li></ol></li><li>空页或 HTTP 204 才表示容器列举结束；<strong>空页不会更新 <code>.marker</code></strong>。</li><li>非空短页不会提前结束，脚本会继续翻页，避免服务端把 <code>container_listing_limit</code> 调低导致漏拉。</li></ul>
+<h3 id="sec-29">7.2 at-least-once（至少一次）语义<a class="anchor" href="#sec-29" aria-hidden="true">#</a></h3>
+<p>脚本采用"先写 <code>.list</code>，再更新 <code>.marker</code>"的顺序：</p>
+<ul><li>如果两步之间发生崩溃，重启后会从旧断点重新拉取上一页；</li><li>因此 <code>.list</code> 可能出现<strong>重复记录</strong>，但不会丢失对象；</li><li>下游使用清单时应按 <code>name</code> 去重。</li></ul>
+<p>这是"至少一次"而不是"恰好一次"，是脚本有意的安全取舍：<strong>宁可重复，不丢数据</strong>。</p>
+<h3 id="sec-30">7.3 续传一致性检查<a class="anchor" href="#sec-30" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th><code>.marker</code> 状态</th><th><code>.list</code> 状态</th><th>脚本行为</th></tr></thead><tbody><tr><td>有效断点</td><td>存在且非空</td><td>从断点继续</td></tr><tr><td>有效断点</td><td>不存在或为空</td><td>拒绝续传，返回失败码 1，提示人工处理</td></tr><tr><td>无有效断点</td><td>非空</td><td>告警，从容器起点重新拉取（可能重复）</td></tr><tr><td>无有效断点</td><td>不存在或为空</td><td>从容器起点开始</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-31">8. 错误处理与退出码<a class="anchor" href="#sec-31" aria-hidden="true">#</a></h2>
+<h3 id="sec-32">8.1 容器失败码（日志中的 <code>code=</code>）<a class="anchor" href="#sec-32" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>失败码</th><th>含义</th></tr></thead><tbody><tr><td>1</td><td>网络/协议/JSON 重试耗尽、输出写入失败，或本地 <code>.list</code>/<code>.marker</code> 状态不一致</td></tr><tr><td>2</td><td>认证永久失败</td></tr><tr><td>3</td><td>单页 401/403 达到上限</td></tr><tr><td>4</td><td>404（容器不存在或无权访问）</td></tr></tbody></table></div>
+<h3 id="sec-33">8.2 进程退出码<a class="anchor" href="#sec-33" aria-hidden="true">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>退出码</th><th>含义</th></tr></thead><tbody><tr><td>0</td><td>全部容器成功（包括容器列表为空/全注释空行）</td></tr><tr><td>1</td><td>至少一个容器失败，或缺失/非法环境变量、容器列表读取失败、容器名非法、输出写入失败</td></tr><tr><td>2</td><td>用法错误（参数数量不等于 1）</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-34">9. 安全设计与使用建议<a class="anchor" href="#sec-34" aria-hidden="true">#</a></h2>
+<h3 id="sec-35">9.1 脚本已有的安全设计<a class="anchor" href="#sec-35" aria-hidden="true">#</a></h3>
+<ul><li>认证 token 只接受可见 ASCII 且不超过 8192 字节；认证失败不记录响应体；</li><li>日志统一转义控制字符和不可见字符，防止终端转义/日志注入；</li><li>单个 HTTP 响应体超过 128 MiB 即拒绝；</li><li>URL 只允许 http/https，拒绝内嵌凭证、fragment、非法端口和非 ASCII path/query；</li><li>容器名和对象 marker 在 URL 中做百分号编码；</li><li>对象清单严格校验字段类型、长度、UTF-8、NUL、页内递增顺序，不静默丢弃对象；</li><li>输出文件名做安全映射，避免路径穿越和 Windows 保留名问题；</li><li><code>.marker</code> 使用临时文件 + <code>os.replace</code> 原子写入；</li><li>密码和 token 不写入磁盘、不打印到日志。</li></ul>
+<h3 id="sec-36">9.2 客户使用建议<a class="anchor" href="#sec-36" aria-hidden="true">#</a></h3>
+<ol><li><strong>在专用目录运行</strong>：脚本会在当前工作目录生成 <code>.list</code>/<code>.marker</code>，避免与重要文件同名。</li><li><strong>不要用符号链接作为 <code>.list</code>/<code>.marker</code></strong>：<code>.list</code> 追加会跟随符号链接。</li><li><strong>同一容器不要并发运行多个实例</strong>：脚本没有跨进程锁。</li><li><strong>任务周期由人工管理</strong>：开始全新任务前，确认旧 <code>.list</code>/<code>.marker</code> 是否还需要；是否清理由人工决定，脚本不会自动删除。</li><li><strong>下游按 <code>name</code> 去重</strong>：脚本是 at-least-once，崩溃恢复可能产生重复记录。</li><li><strong>保持容器列表稳定</strong>：不安全容器名的映射结果可能随列表变化而改变，跨运行续传时请保持列表不变。</li><li><strong>HTTP 环境加告警关注</strong>：如果认证或存储地址是明文 HTTP，凭证/token 可能被窃听，建议使用 HTTPS。</li></ol>
+<hr>
+<h2 id="sec-37">10. 总结<a class="anchor" href="#sec-37" aria-hidden="true">#</a></h2>
+<p><code>swift_api_pull_objects_optimized.py</code> 的职责非常单一：<strong>通过 Swift 2.2 API 只读列举对象元数据，并把清单安全地写入本地 <code>.list</code> 文件，同时用 <code>.marker</code> 记录断点。</strong></p>
+<p>从数据安全角度看：</p>
+<ul><li><strong>对 Swift 服务端：完全只读。</strong> 只有认证 <code>POST</code> 和列举 <code>GET</code>，没有任何删除、覆盖、上传操作，因此不存在删除 Swift 对象或容器的风险。</li><li><strong>对本地数据：没有删除业务数据的行为。</strong> <code>.list</code> 只追加；<code>.marker</code> 会被原子覆盖（状态文件）；唯一的 <code>os.unlink</code> 只清理脚本自己创建的临时文件。</li><li><strong>主要注意事项：</strong> 在专用目录运行、避免 <code>.list</code>/<code>.marker</code> 为符号链接、同一容器不要并发、任务周期由人工管理、下游按 <code>name</code> 去重。</li></ul>
+<p><strong>最终结论：脚本不存在删除数据行为；可以安全用于对象清单拉取。</strong></p>
+    </article>
+    <footer class="footer">
+      本报告基于脚本源码静态分析生成。流程图用于说明运行逻辑，具体行为以实际脚本与运行环境为准。
+    </footer>
+  </main>
+</div>
+<button class="back-top" id="backTop" type="button">↑ 返回顶部</button>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"
+  onerror="Array.prototype.forEach.call(document.querySelectorAll('pre.mermaid'),function(el){el.classList.add('mermaid-fallback');});"></script>
+<script>
+
+(function () {
+  var root = document.documentElement;
+  var toggle = document.getElementById("themeToggle");
+  function label() {
+    toggle.textContent = root.getAttribute("data-theme") === "dark" ? "浅色模式" : "深色模式";
+  }
+  label();
+  toggle.addEventListener("click", function () {
+    var dark = root.getAttribute("data-theme") === "dark";
+    if (dark) {
+      root.removeAttribute("data-theme");
+      try { localStorage.setItem("doc-theme", "light"); } catch (e) {}
+    } else {
+      root.setAttribute("data-theme", "dark");
+      try { localStorage.setItem("doc-theme", "dark"); } catch (e) {}
+    }
+    label();
+  });
+
+  var headings = Array.prototype.slice.call(
+    document.querySelectorAll(".doc h2[id], .doc h3[id]")
+  );
+  var links = {};
+  Array.prototype.forEach.call(document.querySelectorAll(".toc a"), function (a) {
+    links[a.getAttribute("href").slice(1)] = a;
+  });
+  var progress = document.getElementById("progress");
+  var backTop = document.getElementById("backTop");
+  var ticking = false;
+
+  function update() {
+    var scrollY = window.scrollY || window.pageYOffset || 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+    if (scrollY > 500) { backTop.classList.add("show"); }
+    else { backTop.classList.remove("show"); }
+
+    var current = headings.length ? headings[0] : null;
+    for (var i = 0; i < headings.length; i++) {
+      if (headings[i].getBoundingClientRect().top <= 140) { current = headings[i]; }
+      else { break; }
+    }
+    Object.keys(links).forEach(function (id) { links[id].classList.remove("active"); });
+    if (current && links[current.id]) { links[current.id].classList.add("active"); }
+    ticking = false;
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      window.requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  backTop.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  update();
+})();
+
+(function () {
+  function fallback() {
+    Array.prototype.forEach.call(document.querySelectorAll("pre.mermaid"), function (el) {
+      el.classList.add("mermaid-fallback");
+    });
+  }
+  if (!window.mermaid) { fallback(); return; }
+  try {
+    window.mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      themeVariables: {
+        fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif',
+        primaryColor: "#e0e7ff",
+        primaryTextColor: "#1e293b",
+        primaryBorderColor: "#6366f1",
+        lineColor: "#64748b",
+        secondaryColor: "#f0fdfa",
+        tertiaryColor: "#f8fafc"
+      },
+      flowchart: { useMaxWidth: true, htmlLabels: true, curve: "basis" }
+    });
+  } catch (e) {
+    fallback();
+  }
+})();
+
+</script>
+</body>
+</html>
